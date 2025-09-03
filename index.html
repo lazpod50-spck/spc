@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Preview</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .wrapper { min-height: 100vh; min-height: 100dvh; }
+    iframe { width: 100%; height: 100vh; height: 100dvh; border: 0; display: block; }
+    #loader { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: white; }
+    .spinner { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #cfcfcf; border-top-color: #333; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #fallback { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #fff; }
+    #actions { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 8px; }
+    button, a.button { appearance: none; border: 0; background: #111; color: #fff; padding: 10px 14px; border-radius: 10px; cursor: pointer; text-decoration: none; font-size: 14px; }
+    button:hover, a.button:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <!-- Loading overlay -->
+  <div id="loader" aria-live="polite" aria-busy="true">
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+
+  <!-- Fallback if embedding is blocked by X-Frame-Options / CSP -->
+  <div id="fallback">
+    <div>
+      <h2>We couldn't display this preview here.</h2>
+      <p>The source site may block embedding. You can still open it directly:</p>
+      <p>
+        <a class="button" href="https://meta.seewo.com/preview?projectId=226434251489281&amp;sync=false&amp;wiki3d=true&amp;mock=true" target="_blank" rel="noopener">Open Original Link</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <iframe
+      id="embed"
+      title="Embedded Preview"
+      src="https://meta.seewo.com/preview?projectId=226434251489281&amp;sync=false&amp;wiki3d=true&amp;mock=true"
+      allow="fullscreen"
+    ></iframe>
+  </div>
+
+  <div id="actions">
+    <button id="fs">Fullscreen</button>
+    <a class="button" href="https://meta.seewo.com/preview?projectId=226434251489281&amp;sync=false&amp;wiki3d=true&amp;mock=true" target="_blank" rel="noopener">Open in New Tab</a>
+  </div>
+
+  <script>
+    (function () {
+      const loader = document.getElementById('loader');
+      const fallback = document.getElementById('fallback');
+      const frame = document.getElementById('embed');
+      const fsBtn = document.getElementById('fs');
+
+      // Hide loader when iframe reports load
+      frame.addEventListener('load', function () {
+        loader.style.display = 'none';
+      });
+
+      // If loader is still visible after a few seconds, show fallback message
+      setTimeout(function () {
+        if (loader.style.display !== 'none') {
+          loader.style.display = 'none';
+          fallback.style.display = 'flex';
+        }
+      }, 6000);
+
+      // Fullscreen toggle
+      fsBtn.addEventListener('click', function () {
+        if (frame.requestFullscreen) frame.requestFullscreen();
+      });
+    })();
+  </script>
+</body>
+</html>
